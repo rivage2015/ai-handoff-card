@@ -64,7 +64,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-v
 .topbar .hint, .topbar small { color: #ceDEdd; }
 
 .intro {
-  padding-block: clamp(42px, 6vw, 76px) clamp(28px, 3.8vw, 46px);
+  padding-block: clamp(28px, 4vw, 48px) 22px;
 }
 .intro h1 {
   max-width: 100%;
@@ -91,6 +91,17 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-v
   align-items: start;
   gap: clamp(20px, 3vw, 34px);
 }
+.start-panel {
+  margin-bottom: 24px;
+  padding: clamp(20px, 3vw, 30px);
+  border: 2px solid var(--teal);
+  border-radius: var(--radius);
+  background: #ffffff;
+}
+.start-panel h2 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.7rem); }
+.start-panel p { max-width: 48em; margin: 8px 0 17px; color: var(--muted); }
+.start-panel .status { margin: 12px 0 0; color: var(--teal); }
+.field-guide { margin: 0 0 8px; color: var(--muted); font-size: 1rem; }
 .panel {
   min-width: 0;
   position: relative;
@@ -243,6 +254,7 @@ button:disabled { opacity: .48; cursor: default; }
   .wrap { width: min(100% - 32px, 610px); }
   .topbar > .wrap { min-height: 54px; }
   .intro { padding-block: 34px 24px; }
+  .start-panel { margin-bottom: 17px; }
   .intro p { margin-top: 8px; line-height: 1.7; }
   .workspace { grid-template-columns: minmax(0, 1fr); gap: 17px; }
   #conversation { min-height: 185px; }
@@ -321,3 +333,19 @@ svg.mark {
 .manual textarea { margin-block: 8px 12px; }
 .footer { display: flex; align-items: center; gap: 8px; }
 .footer svg { flex: 0 0 auto; }
+/* The handoff starts with one free-text field. */
+.simple-layout { max-width: 760px; }
+.simple-layout .intro { padding-block: 42px 24px; }
+.simple-layout .intro h1 { font-size: clamp(1.75rem, 4vw, 2.8rem); }
+.simple-layout .panel { padding: clamp(18px, 3vw, 30px); }
+.entry textarea, .output textarea { margin-top: 18px; }
+.entry textarea { min-height: 265px; }
+.output { margin-top: 24px; }
+.output p { color: var(--muted); }
+.output textarea { min-height: 270px; }
+.entry-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.entry-actions .status { margin: 0; }
+.usage { margin: 14px 0 0; }
+#manual-copy { margin-top: 15px; }
+#manual-copy textarea { margin-top: 10px; }
+@media (max-width: 750px) { .simple-layout .intro { padding-block: 28px 18px; } .entry textarea { min-height: 220px; } .entry-actions .primary { width: 100%; } }
