@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#163e38">
+  <meta name="description" content="今の会話から目的、決まったこと、次に頼みたいことを拾い、別のAIへ渡せる一枚にまとめます。">
+  <title>手わたし｜AI引き継ぎカード</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="extract.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M7 3.5h8.5l3.5 3.7V20.5H7zM15 3.8V8h4M10.4 12h5.1M10.4 15.5h5.1"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="12" rx="2"/><path d="M15 8V5.5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h3"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand">
+        <svg class="mark" width="37" height="39" viewBox="0 0 40 42" aria-hidden="true">
+          <path fill="#df693c" d="m6 8 20-5 8 28-21 6z"/>
+          <path fill="#f8f6ee" stroke="#17453d" stroke-width="2.25" d="m12 10 21 2-2.7 25-21-2z"/>
+          <path fill="none" stroke="#17453d" stroke-linecap="round" stroke-width="2" d="m16.5 19 10 1m-10.5 4 7 .7"/>
+        </svg>
+        <span class="brandname">手わたし</span>
+      </div>
+      <span class="top-label">AI引き継ぎカード</span>
+    </div>
+  </header>
+  <main>
+    <div class="wrap intro">
+      <h1>この会話を、<wbr>次のAIへ。</h1>
+      <p>会話を貼ると、決まったことと次に頼みたいことを、一枚にまとめられます。</p>
+    </div>
+    <div class="workspace wrap">
+      <section class="panel source-panel" aria-labelledby="source-title">
+        <div class="panel-head">
+          <h2 id="source-title">元の会話</h2>
+          <button type="button" class="text-button" id="example">例を入れる</button>
+        </div>
+        <div class="source-body">
+          <div class="field">
+            <label for="conversation" class="sr-only">引き継ぎたい会話</label>
+            <textarea id="conversation" rows="10" placeholder="ここに、引き継ぎたい会話を貼り付けてください。"></textarea>
+          </div>
+          <div class="source-foot">
+            <button type="button" id="make" class="primary"><svg class="button-icon" aria-hidden="true"><use href="#paper"/></svg>カードを作る</button>
+            <p class="status" id="source-status" role="status"></p>
+          </div>
+          <div id="replace-box" class="confirm-box" hidden>
+            <p id="replace-text"></p>
+            <button type="button" class="secondary" id="replace-yes">置き換える</button>
+            <button type="button" class="text-button" id="replace-no">戻る</button>
+          </div>
+          <details class="prompt-details">
+            <summary>長い会話を元のAIに整理してもらう</summary>
+            <p>依頼文を今のチャットに貼り、返ってきた回答を「元の会話」に貼ってください。</p>
+            <button class="text-button" id="copy-prompt" type="button">依頼文をコピー</button>
+          </details>
+        </div>
+      </section>
+      <section class="panel card-panel" aria-labelledby="card-title">
+        <div class="panel-head">
+          <h2 id="card-title" tabindex="-1">引き継ぎカード</h2>
+          <span class="edit-label">編集できます</span>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <label for="goal">目的</label>
+            <textarea id="goal" rows="2" placeholder="何を実現したいですか？"></textarea>
+          </div>
+          <div class="field">
+            <label for="decided">決まったこと</label>
+            <textarea id="decided" rows="3" placeholder="合意した内容や、引き継ぎたい条件"></textarea>
+          </div>
+          <div class="field">
+            <label for="next">次に頼みたいこと</label>
+            <textarea id="next" rows="2" placeholder="次のAIにお願いしたいこと"></textarea>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="secondary" id="copy-card"><svg class="button-icon" aria-hidden="true"><use href="#copy"/></svg>カードをコピー</button>
+            <p class="status" id="card-status" role="status"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="wrap manual" id="manual-copy" hidden>
+      <label for="copy-text">下の文章を選択してコピーしてください。</label>
+      <textarea id="copy-text" readonly rows="6"></textarea>
+      <button id="close-manual" type="button" class="text-button">閉じる</button>
+    </div>
+  </main>
+  <footer class="footer wrap">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5.5" y="10" width="13" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2.5"/></svg>
+    会話の内容は、このブラウザ内で処理します。
+  </footer>
+</body>
+</html>
