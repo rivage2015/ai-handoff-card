@@ -21,7 +21,7 @@
 
   function inferField(text) {
     if (/^(?:次(?:は|に|の依頼|の作業)|次回は|今度は)|(?:ください|下さい|[てで](?:ほしい|欲しい)(?:です)?|お願いします|お願いしたい(?:です)?|お願いできますか|頼みたい(?:です)?|もらえますか)[。？！?!」』\s]*$|\b(?:please|next steps?|can you|could you|would you|i need you to)\b/iu.test(text)) return "next";
-    if (/(?:目的は|目標は|を目指し|をめざし|したい|りたい|きたい|みたいです|伝えたい|めたい|げたい|けたい|せたい|えたい|いたい|びたい|たいと考え)|\b(?:my goal|our goal|we aim|i aim|i want to|we want to|i would like to|i['’]d like to|the aim is)\b/iu.test(text)) return "goal";
+    if (/(?:目的は|ことが目的|のが目的|目標は|を目指し|をめざし|したい|りたい|きたい|みたいです|伝えたい|めたい|げたい|けたい|せたい|えたい|いたい|びたい|たいと考え)|\b(?:my goal|our goal|we aim|i aim|i want to|we want to|i would like to|i['’]d like to|the aim is)\b/iu.test(text)) return "goal";
     if (!isQuestionOrProposal(text) && /(?:に決(?:定|め)|で決定|で決まりました|と決(?:定|め)|ことにし(?:た|ました|ます)|で(?:進め|いき|行き)ます|(?:を|に)採用(?:し|で|する|$)|にします|とします|合意しました|で統一|で確定|と確定)|\b(?:we(?:['’]ve| have)? (?:agreed|decided|chose|selected)|i(?:['’]ve| have)? (?:decided|chose|selected)|it (?:was|is) (?:agreed|decided)|we['’]ll (?:go with|use))\b/iu.test(text)) return "decided";
     return "";
   }
